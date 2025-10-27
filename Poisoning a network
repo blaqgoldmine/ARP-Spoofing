@@ -1,0 +1,100 @@
+
+Introduction
+ARP spoofing is a type of attack in which an attacker sends spoofed ARP messages across a local area network to link the attacker's media access control (MAC) address with the IP address of a legitimate host or gateway. This allows the attacker to intercept and modify network traffic, as well as gain access to the network. It is also known as ARP poisoning or ARP cache poisoning.
+Lab Objective
+This lab session demonstrates the steps involved in performing ARP spoofing. Upon completion of this lab, you will be able to:
+
+    Understand the concept of ARP spoofing and its importance in network security.
+    Configure the network settings to perform ARP spoofing.
+
+Software Used
+Wireshark is a network protocol analyzer used to capture and analyze packets from a network. It can be used to analyze the IPv4 header and other data within the packet.
+Lab/Machine Environment
+
+You are provided with the Windows and Linux virtual machines.
+For Base VM and WIN10 VMs, sign in using the following credentials if asked:
+
+    Username: Administrator
+    Password: uC@123456
+
+For Ubuntu VM, sign in using the following credentials if asked:
+
+    Username: ucertify
+    Password: ucertify
+
+PART A: Pinging WIN 10 VM
+
+Access the Base VM and perform continuous ping of the WIN10 VM.
+The IP address of the WIN10 VM is 192.168.1.241.
+Show Steps
+PART B: Using the arpspoof -i Tool
+
+    STEP 1
+    Navigate to the Ubuntu tab and from the left sidebar, open the Terminal window.
+    STEP 2
+    Execute the following command to make the Base VM system think we are the WIN10 system. If asked for a password, type ucertify:
+
+    Send Copy
+
+    Start of code blocksudo arpspoof -i ens192 -t 192.168.1.241 192.168.1.240End of code block
+
+    STEP 3
+    On the left sidebar, right-click the Terminal icon and select New Window.
+    STEP 4
+    Execute the following command in the second Terminal window to make the WIN10 system think we are the Base VM system:
+
+    Send Copy
+
+    Start of code blocksudo arpspoof -i ens192 -t 192.168.1.240 192.168.1.241End of code block
+
+    STEP 5
+    When asked for password, type ucertify and press Enter.
+    Caution
+    You will not be able to observe the password being typed in.
+    STEP 6
+    Navigate to the Base VM tab, and you will observe that the pings have stopped returning to the Base VM system.
+    STEP 7
+    Navigate to the Ubuntu tab, from the left sidebar, right-click the Terminal icon, and select New Window.
+    STEP 8
+    Execute the following commands in the third Terminal window to log in as a root user and to allow packets to pass through the attacker system (Ubuntu). When asked for a password, type ucertify and press Enter. (Note: Execute one command at a time.)
+    Caution
+    You will not be able to observe the password being typed in.
+    Copy
+
+    Start of code blocksudo -i
+    echo 1 > /proc/sys/net/ipv4/ip_forward
+
+    End of code block
+
+    STEP 9
+    Navigate to the Base VM tab, and you will observe that the pings should pass right through our Ubuntu system kernel to the WIN10 system.
+    STEP 10
+    Navigate to the Ubuntu tab and execute the following command to view all the traffic coming to and leaving the system:
+
+    Send Copy
+
+    Start of code blocktcpdump -i ens192End of code block
+
+    STEP 11
+    Navigate to the Base VM tab and minimize the Windows PowerShell window.
+
+PART C: Verifying the Result Using Wireshark
+
+Access the Base VM , launch Wireshark, capture packets for the Ethernet1 for a minute, observe the Info section for the 192.168.1.241 IP address, and save the file with the name as mitm.
+Show Steps
+Lab Summary
+Now, you are equipped with the knowledge and skills to perform ARP spoofing. Here are some additional tasks/exercises that you can perform once this lab session is over:
+
+    Explore network segmentation strategies to minimize the impact of ARP spoofing.
+    Use tools such as Ettercap or ARPspoof to understand how ARP spoofing works without causing harm to real networks.
+    Study various Man-in-the-Middle attacks, including ARP spoofing. Understand how these attacks work, their implications, and the security measures to prevent them.
+    Explore different countermeasures against ARP spoofing.
+
+Solution Video
+video button press enter to play video
+Lesson
+Enumeration and Sniffing
+Spoofing Attacks
+Exam Objectives
+4. Network and Perimeter Hacking
+4.4. Session Hijacking
